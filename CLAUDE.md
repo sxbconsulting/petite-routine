@@ -113,7 +113,7 @@ Ne pas y toucher sans demande explicite.
 
 ## ÉTAT D'AVANCEMENT
 
-**En production : V6.4.0.** Tous les points de l'audit V6.2 sont corrigés.
+**En production : V6.4.3.** Tous les points de l'audit V6.2 sont corrigés.
 
 | Version | Commit | Contenu |
 |---|---|---|
@@ -130,12 +130,19 @@ Ne pas y toucher sans demande explicite.
 | Tests | `1346e9f` | Dossier `tests/` : 57 vérifications automatiques |
 | CLAUDE.md | `f02ade1` | Ce fichier, versionné dans le repo |
 | V6.4.0 | `ca0eba1` | Accès direct aux tables fermé, temps réel en Broadcast |
+| V6.4.1 | `9b64480` | Lien vers la politique de confidentialité |
+| V6.4.2 | `b8416c3` | Mentions légales, et le pourquoi dans la confidentialité |
+| V6.4.3 | `51dca00` | Injection par les données synchronisées fermée |
+| Légal | `fd7d0db` | Identité de l'éditeur dans les deux pages |
 
-Dernière vérification : 02/11/2026, 64 / 64 tests au vert, lancés sur le Mac.
+Dernière vérification : 28/11/2026, 67 / 67 tests au vert, lancés sur le Mac.
 La V6.4.0 a modifié `index.html` et `sw.js` : la couche de données passe
 désormais par des fonctions, et le temps réel par Broadcast. La migration
 correspondante a été appliquée en production le 02/11/2026, en deux temps —
 création des fonctions, puis fermeture des tables.
+La V6.4.3 ferme une injection par les données synchronisées : trois valeurs
+numériques et une heure entraient brutes dans du HTML. `test-injection.js`
+échoue sur la version précédente et passe sur celle-ci.
 Aucune tâche en cours.
 (Ne pas citer ici le dernier commit : mettre ce fichier à jour en crée un
 nouveau, et la mention serait périmée aussitôt.)
@@ -150,31 +157,75 @@ Rien de tout cela ne se lance sans accord explicite du propriétaire.
   doublerait la surface de maintenance.
 - **Découpage de `index.html`** en modules ES. Le fichier est long, mais sa
   longueur n'a bloqué aucune des tâches livrées jusqu'ici.
-- **App native et App Store.** Un projet Xcode existe hors repo (Swift +
-  `WKWebView`, sans Capacitor ni npm). Depuis le 18/10/2026 il embarque la
-  V6.3.2, compile et tourne, avec un **widget d'écran d'accueil** et des
-  **rappels locaux programmés** — vérifiés en simulateur. Rien n'est soumis.
-  Obstacles inchangés : 99 $/an, catégorie Enfants très stricte, politique de
-  confidentialité obligatoire (un prénom d'enfant est stocké, donc RGPD), et
-  risque de rejet sous la règle 4.2 « fonctionnalité minimale », qui vise
-  précisément les sites web empaquetés.
-  **Trois leçons techniques à ne pas réapprendre :**
-  1. Avec `loadFileURL`, l'app s'affiche mais `localStorage` ne persiste pas —
-     WebKit refuse le stockage aux origines `file://`. Il faut servir les
-     fichiers embarqués par un `WKURLSchemeHandler` sous un schéma maison,
-     qui donne une vraie origine.
-  2. **La notification n'est pas l'argument qu'on croit.** Depuis iOS 16.4 une
-     PWA ajoutée à l'écran d'accueil reçoit des notifications web push. Ce que
-     le web ne sait pas faire, c'est en *programmer* une à heure fixe sans
-     serveur. Le widget, lui, est hors de portée du web — c'est le seul
-     argument solide face à la règle 4.2.
-  3. **L'App Group exige le compte développeur sur un appareil réel.** En
-     simulateur la signature ad hoc suffit ; sur iPhone, sans profil de
-     provisionnement, le widget s'affiche vide. Les rappels, eux, n'ont besoin
-     d'aucun compte.
-- **Ces trois chantiers attendent la validation de la rétention**, telle que
+- **Ces deux chantiers attendent la validation de la rétention**, telle que
   définie dans le PRD : 3 familles sur 5 qui rouvrent l'app entre J+5 et J+7.
   Ne pas construire de nouvelle fonctionnalité sans le rappeler d'abord.
+  L'App Store, lui, n'est plus gelé — voir la section suivante.
+
+## L'APP NATIVE ET L'APP STORE
+
+**Plus un chantier gelé depuis le 28/11/2026 : l'adhésion Apple Developer est
+payée** et la soumission se prépare. Le projet Xcode vit **hors dépôt**
+(Swift + `WKWebView`, sans Capacitor ni npm) et embarque une copie de l'app
+web. Rien n'est encore soumis : l'adhésion était en cours d'activation.
+
+Le détail opérationnel — identifiants de compte, fiche de la boutique,
+captures, checklist — vit hors dépôt, dans `fiche-app-store/`. **Rien de tout
+cela ici : le repo est public.**
+
+### Six leçons à ne pas réapprendre
+
+1. Avec `loadFileURL`, l'app s'affiche mais `localStorage` ne persiste pas —
+   WebKit refuse le stockage aux origines `file://`. Il faut servir les
+   fichiers embarqués par un `WKURLSchemeHandler` sous un schéma maison,
+   qui donne une vraie origine.
+2. **La notification n'est pas l'argument qu'on croit.** Depuis iOS 16.4 une
+   PWA ajoutée à l'écran d'accueil reçoit des notifications web push. Ce que
+   le web ne sait pas faire, c'est en *programmer* une à heure fixe sans
+   serveur. Le widget, lui, est hors de portée du web — c'est le seul
+   argument solide face à la règle 4.2 « fonctionnalité minimale ».
+3. **L'App Group exige le compte développeur sur un appareil réel.** En
+   simulateur la signature ad hoc suffit ; sur iPhone, sans profil de
+   provisionnement, le widget s'affiche vide. Les rappels, eux, n'ont besoin
+   d'aucun compte.
+4. **En signature automatique, l'identité de distribution ne se choisit pas
+   dans le projet.** Épingler `CODE_SIGN_IDENTITY = "Apple Distribution"` fait
+   échouer l'archive avec *« conflicting provisioning settings »*. L'archive
+   est signée en développement, puis `xcodebuild -exportArchive` la re-signe
+   selon la méthode demandée. Il n'y a rien à changer dans le projet.
+5. **Un profil qui expire dans 7 jours est la marque d'une équipe gratuite** ;
+   une adhésion payante en émet d'un an. C'est le moyen fiable de savoir où en
+   est un compte — les réglages mis en cache par Xcode, eux, peuvent être
+   périmés. Corollaire : l'erreur *« PLA Update … membership resource »* ne
+   prouve pas qu'une adhésion est payée. Elle apparaît aussi quand un compte
+   gratuit demande une capacité réservée aux comptes payants.
+6. **La copie web embarquée ne se met pas à jour toute seule.** L'app native
+   ne va jamais chercher le site : elle sert uniquement ses fichiers
+   embarqués. Un correctif fusionné dans `main` n'atteint donc **pas** les
+   utilisateurs de l'App Store tant qu'un nouveau build n'est pas soumis et
+   relu. Le 28/11/2026 la copie portait encore des pages légales périmées,
+   sans aucun signal.
+
+### Un troisième numéro de version, hors dépôt
+
+Les tests vérifient que `VERSION` (`sw.js`) égale `VERSION_APP`
+(`index.html`). Le projet Xcode en porte un troisième, `MARKETING_VERSION`,
+que les tests ne voient pas puisqu'il est hors dépôt. Il doit valoir la même
+chose, dans les **quatre** blocs de configuration — app et widget, Debug et
+Release : Apple refuse un widget dont la version diffère de celle de l'app.
+
+Le script `ios/synchroniser-web.sh` (hors dépôt) rafraîchit la copie
+embarquée, refuse de passer si les trois numéros divergent et rappelle
+d'incrémenter le numéro de build. **À lancer avant toute soumission.**
+
+### Les obstacles qui restent
+
+99 $/an réglés, mais : politique de confidentialité et mentions légales
+obligatoires (elles sont en ligne depuis le 28/11/2026), statut de commerçant
+UE à déclarer, catégorie Enfants volontairement **non cochée** — elle
+interdirait d'envoyer le moindre prénom à Supabase, et l'obligation survit à
+la désélection — et le risque de rejet sous la règle 4.2, qui vise précisément
+les sites web empaquetés.
 
 ## LANGUES — FRANÇAIS ET ANGLAIS (V6.3)
 
