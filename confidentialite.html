@@ -57,7 +57,7 @@
 
 <header>
   <h1>🐷⭐ Petite Routine — Confidentialité</h1>
-  <p class="date">Dernière mise à jour : 28 novembre 2026</p>
+  <p class="date">Dernière mise à jour : 8 décembre 2026</p>
 </header>
 
 <p class="langues"><a href="#english">English version below</a></p>
@@ -65,7 +65,8 @@
 <div class="resume">
 <p><strong>En une phrase :</strong> Petite Routine enregistre le prénom de votre
 enfant et ce que vous écrivez dans ses routines. Rien d'autre. Pas de compte,
-pas de publicité, pas de mesure d'audience, pas de revente.</p>
+pas de publicité, pas de mesure d'audience, pas de revente. L'abonnement est
+géré par Apple : nous ne voyons jamais vos coordonnées bancaires.</p>
 </div>
 
 <h2>Qui est responsable</h2>
@@ -133,8 +134,9 @@ d'un même foyer. Il n'y a ni inscription, ni identifiant, ni mot de passe.</p>
 <h2>Où c'est stocké</h2>
 
 <h3>Sur votre téléphone, toujours</h3>
-<p>Tout est d'abord enregistré dans la mémoire locale du navigateur, sur
-l'appareil que vous utilisez. Ces données y restent tant que vous ne les
+<p>Tout est d'abord enregistré dans la mémoire locale de l'app sur iPhone
+(ou du navigateur, si vous utilisez la version web), sur l'appareil que vous
+utilisez. Ces données y restent tant que vous ne les
 supprimez pas, et elles ne quittent jamais l'appareil si vous n'activez pas la
 synchronisation.</p>
 
@@ -151,19 +153,46 @@ alors enregistrées chez notre hébergeur de base de données,
 européenne : il n'y a aucun transfert international à déclarer.</p>
 </div>
 
+<h3>Le widget et les rappels</h3>
+<p>Le widget de l'écran d'accueil et les rappels sont préparés
+<strong>directement sur votre iPhone</strong>. Les rappels sont des
+notifications locales, programmées par l'app sur l'appareil : aucun serveur
+ne les envoie et rien ne transite par nous.</p>
+
+<h2>L'abonnement</h2>
+
+<p>Petite Routine est gratuite à télécharger. Après un mois offert,
+l'utilisation passe par un abonnement mensuel ou annuel, souscrit par le
+parent dans l'App Store.</p>
+<ul>
+  <li><strong>Le paiement est entièrement géré par Apple.</strong> Nous ne
+      recevons ni votre carte bancaire, ni votre identifiant Apple, ni votre
+      nom ou votre e-mail.</li>
+  <li>L'app sait seulement <strong>si un abonnement est actif</strong>, pour
+      débloquer ses fonctions. Cette information reste sur l'appareil.</li>
+  <li>Apple nous transmet des rapports de ventes agrégés et anonymes (nombre
+      d'abonnements par pays), comme à tout éditeur.</li>
+  <li>La résiliation se fait à tout moment dans les réglages de votre compte
+      Apple. Les données d'Apple relèvent de la
+      <a href="https://www.apple.com/fr/legal/privacy/">politique de
+      confidentialité d'Apple</a>.</li>
+</ul>
+
 <h2>Les services tiers</h2>
 
-<p>Ouvrir Petite Routine fait contacter trois serveurs qui ne nous
+<p>Utiliser Petite Routine fait contacter des serveurs qui ne nous
 appartiennent pas. Chacun reçoit, au minimum, <strong>l'adresse IP</strong> de
-l'appareil — c'est inhérent au fonctionnement du web.</p>
+l'appareil — c'est inhérent au fonctionnement d'Internet.</p>
 
 <div class="scroll">
 <table>
 <tr><th>Service</th><th>À quoi il sert</th><th>Ce qu'il reçoit</th></tr>
 <tr><td><strong>Supabase</strong></td><td>Héberge la base de données</td>
     <td>Les données de la famille, si la synchronisation est activée</td></tr>
-<tr><td><strong>GitHub Pages</strong></td><td>Héberge le site de l'app</td>
-    <td>L'adresse IP, à chaque chargement</td></tr>
+<tr><td><strong>Apple</strong></td><td>Gère l'App Store, l'abonnement et le paiement</td>
+    <td>Ce que vous lui donnez pour payer ; rien ne nous est transmis</td></tr>
+<tr><td><strong>GitHub Pages</strong></td><td>Héberge la version web (pas l'app iPhone, qui embarque ses fichiers)</td>
+    <td>L'adresse IP, à chaque chargement de la version web</td></tr>
 <tr><td><strong>Google Fonts</strong></td><td>Fournit les polices d'écriture</td>
     <td>L'adresse IP, à chaque chargement</td></tr>
 <tr><td><strong>jsDelivr</strong></td><td>Fournit la bibliothèque technique de Supabase</td>
@@ -181,7 +210,8 @@ Supabase, qui le stocke pour permettre la synchronisation.</p>
       jours</strong> d'historique sont conservés. Au-delà, les journées
       anciennes sont écartées.</li>
   <li><strong>Sur votre téléphone :</strong> aussi longtemps que vous gardez
-      l'app installée et que vous n'effacez pas les données du navigateur.</li>
+      l'app installée (ou, pour la version web, tant que vous n'effacez pas
+      les données du navigateur).</li>
   <li><strong>Si vous cessez d'utiliser l'app :</strong> les données du serveur
       restent jusqu'à ce que vous en demandiez la suppression.</li>
 </ul>
@@ -192,11 +222,14 @@ Supabase, qui le stocke pour permettre la synchronisation.</p>
 famille.</p>
 
 <ul>
-  <li><strong>Supprimer vous-même :</strong> effacer les données du site dans
-      les réglages de votre navigateur supprime tout ce qui est sur l'appareil.
+  <li><strong>Supprimer vous-même :</strong> supprimer l'app de l'iPhone efface
+      tout ce qui est sur l'appareil (pour la version web : effacer les
+      données du site dans les réglages du navigateur).
       L'espace parents permet aussi d'exporter une sauvegarde avant d'effacer.</li>
   <li><strong>Supprimer côté serveur :</strong> écrivez-nous en indiquant votre
       code famille <code>PR-XXXX</code>.</li>
+  <li><strong>Arrêter l'abonnement :</strong> dans Réglages → votre nom →
+      Abonnements. Supprimer l'app ne résilie pas l'abonnement.</li>
 </ul>
 
 <div class="avertir">
@@ -211,8 +244,9 @@ famille, et en demander la suppression. Gardez-le comme vous garderiez une clé.
 <p>Petite Routine est conçue pour être utilisée par un enfant
 <strong>accompagné de son parent</strong>. C'est le parent qui installe l'app,
 saisit le prénom et décide d'activer ou non la synchronisation. Nous ne
-collectons aucune donnée auprès de l'enfant directement, et l'app ne contient
-ni publicité, ni achat, ni lien vers l'extérieur.</p>
+collectons aucune donnée auprès de l'enfant directement. L'app ne contient
+ni publicité ni lien vers l'extérieur, et l'abonnement est souscrit par le
+parent, avec son compte Apple.</p>
 
 <h2>Changements</h2>
 
@@ -223,12 +257,13 @@ l'adresse <code>github.com/sxbconsulting/petite-routine</code>.</p>
 <hr style="border:none;border-top:4px solid var(--or);margin:3rem 0 2rem">
 
 <h1 id="english">🐷⭐ Petite Routine — Privacy</h1>
-<p class="date">Last updated: 28 November 2026</p>
+<p class="date">Last updated: 8 December 2026</p>
 
 <div class="resume">
 <p><strong>In one sentence:</strong> Petite Routine stores your child's first
 name and whatever you write into their routines. Nothing else. No account, no
-advertising, no analytics, no resale.</p>
+advertising, no analytics, no resale. The subscription is handled by Apple:
+we never see your payment details.</p>
 </div>
 
 <h2>Who is responsible</h2>
@@ -252,30 +287,55 @@ holiday mode), and the family code <code>PR-XXXX</code>.</p>
 </ul>
 
 <h2>Where it is stored</h2>
-<p><strong>On your phone, always.</strong> Everything is saved in the browser's
-local storage first, and never leaves the device unless you turn on syncing.</p>
+<p><strong>On your phone, always.</strong> Everything is saved in the app's
+local storage on your iPhone first (or the browser's, if you use the web
+version), and never leaves the device unless you turn on syncing.</p>
 <p><strong>On a server, only if you sync.</strong> Syncing between both parents'
 phones is optional — the app offers “Try without syncing”. If you create or
 join a family, the data above is stored with our database host,
 <strong>Supabase</strong>, and hosted <strong>in France</strong> (<code>eu-west-3</code>, Paris). The data never leaves the European Union.</p>
 
+<p><strong>Widget and reminders.</strong> The Home Screen widget and the
+reminders are prepared on your iPhone. Reminders are local notifications
+scheduled by the app on the device: no server sends them and nothing goes
+through us.</p>
+
+<h2>The subscription</h2>
+<p>Petite Routine is free to download. After one free month, it requires a
+monthly or yearly subscription, taken out by the parent on the App Store.</p>
+<ul>
+  <li><strong>Payment is handled entirely by Apple.</strong> We never receive
+      your card, your Apple ID, your name or your email.</li>
+  <li>The app only knows <strong>whether a subscription is active</strong>,
+      to unlock its features. That information stays on the device.</li>
+  <li>Apple sends us aggregated, anonymous sales reports (number of
+      subscriptions per country), as it does for every developer.</li>
+  <li>You can cancel at any time in your Apple account settings. Apple's own
+      data is covered by
+      <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+</ul>
+
 <h2>Third-party services</h2>
-<p>Opening Petite Routine contacts three servers we do not own:
-<strong>GitHub Pages</strong> (hosts the site), <strong>Google Fonts</strong>
-(provides the typefaces) and <strong>jsDelivr</strong> (provides Supabase's
-technical library). Each receives the device's <strong>IP address</strong>.
+<p>Using Petite Routine contacts servers we do not own:
+<strong>Apple</strong> (App Store, subscription and payment),
+<strong>Google Fonts</strong> (provides the typefaces),
+<strong>jsDelivr</strong> (provides Supabase's technical library) and, for
+the web version only, <strong>GitHub Pages</strong> (hosts the site). Each
+receives the device's <strong>IP address</strong>.
 None of them receives your child's name — only Supabase stores it, and only to
 make syncing possible.</p>
 
 <h2>How long</h2>
 <p>The server keeps only the <strong>last fourteen days</strong> of history.
-Data on your phone stays as long as the app is installed and you do not clear
-the browser's site data. Server data remains until you ask us to delete it.</p>
+Data on your phone stays as long as the app is installed (or, for the web
+version, until you clear the browser's site data). Server data remains until you ask us to delete it.</p>
 
 <h2>Your rights</h2>
-<p>You may ask to see, correct or delete your family's data. You can delete
-everything on the device by clearing site data in your browser settings; the
-parent area also lets you export a backup first. To delete server-side data,
+<p>You may ask to see, correct or delete your family's data. Deleting the app
+from your iPhone erases everything on the device (web version: clear the
+site data in your browser settings); the parent area also lets you export a
+backup first. Deleting the app does not cancel the subscription: do that in
+Settings → your name → Subscriptions. To delete server-side data,
 write to us with your family code <code>PR-XXXX</code>.</p>
 <p><strong>One limitation to know:</strong> since there is no account, we have
 no way to verify who you are other than the family code. Anyone who knows that
@@ -285,8 +345,9 @@ keep a key.</p>
 <h2>Children</h2>
 <p>Petite Routine is designed to be used by a child <strong>together with their
 parent</strong>. The parent installs the app, enters the first name and decides
-whether to turn syncing on. We collect no data from the child directly, and the
-app contains no advertising, no purchases and no links out.</p>
+whether to turn syncing on. We collect no data from the child directly. The app
+contains no advertising and no links out, and the subscription is taken out
+by the parent, with their own Apple account.</p>
 
 <footer>
 <p>Petite Routine — SOUT Billal (SXB Consulting) ·
